@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Spectrum of Writing</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lab-teal:        #069494;
+  --lab-teal-light:  #e6f7f7;
+  --lab-black:       #1a1a1a;
+  --lab-white:       #ffffff;
+  --lab-grey-mid:    #555555;
+  --lab-grey-light:  #f5f5f5;
+  --lab-grey-border: #e0e0e0;
+  --lab-footer-bg:   #1a1a1a;
+  --lab-footer-text: #cccccc;
+  --green:        #057a55;
+  --green-light:  #def7ec;
+  --lime:         #65a30d;
+  --lime-light:   #ecfccb;
+  --yellow:       #c27803;
+  --yellow-light: #fdf6b2;
+  --orange:       #ea580c;
+  --orange-light: #ffedd5;
+  --red:          #dc2626;
+  --red-light:    #fee2e2;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--lab-black);
+  background: var(--lab-grey-light);
+  line-height: 1.6;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+/* Hero */
+.hero { background: var(--lab-teal); color: var(--lab-white); padding: 48px 0; text-align: center; }
+.hero h1 { font-size: 2.5rem; font-weight: 700; }
+.hero .tagline { margin-top: 8px; font-size: 1rem; }
+.hero .credit { margin-top: 12px; font-size: 0.875rem; }
+.hero .credit a { color: var(--lab-white); text-decoration: underline; }
+/* Tabs */
+.tabs-bar { display: flex; background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+.tab-btn {
+  flex: 1; padding: 16px; font-family: inherit; font-size: 0.875rem; font-weight: 700;
+  background: transparent; color: var(--lab-grey-mid); border: none; cursor: pointer;
+}
+.tab-btn.active { background: var(--lab-teal); color: var(--lab-white); }
+/* Content */
+.content { padding: 40px 0 64px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.explore-grid { display: flex; gap: 32px; align-items: stretch; }
+.level-col { width: 33%; }
+#level-buttons { display: flex; flex-direction: column; gap: 8px; }
+.level-btn { display: block; width: 100%; }
+.detail-col { width: 67%; }
+.col-label {
+  font-size: 0.875rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--lab-grey-mid); margin-bottom: 8px;
+}
+.level-btn {
+  font-family: inherit; font-size: 1.125rem; font-weight: 700; text-align: left;
+  color: var(--lab-white); padding: 16px; border: 2px solid transparent; cursor: pointer;
+}
+.level-btn.selected { border-color: var(--lab-black); }
+.level-btn .selected-tag { display: block; font-size: 0.75rem; font-weight: 500; margin-top: 2px; }
+.detail-card { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; height: 100%; }
+.detail-head { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.detail-head h2 { font-size: 1.75rem; font-weight: 700; }
+.status-badge { font-size: 0.875rem; font-weight: 700; padding: 4px 8px; border: 1px solid; }
+.detail-section { margin-bottom: 24px; }
+.detail-section h4 {
+  font-size: 0.875rem; font-weight: 700; text-transform: uppercase;
+  color: var(--lab-grey-mid); margin-bottom: 4px;
+}
+.definition-text { font-size: 1.125rem; font-weight: 500; }
+.warning-box { background: var(--red-light); border-left: 4px solid var(--red); padding: 16px; margin-bottom: 24px; font-weight: 500; }
+.prompt-box { background: var(--lab-grey-light); border: 1px solid var(--lab-grey-border); padding: 16px; }
+.prompt-box h4 { color: var(--lab-teal); }
+.prompt-box p { font-family: 'Courier New', monospace; font-size: 0.875rem; font-style: italic; color: var(--lab-grey-mid); }
+/* Quiz */
+.quiz-wrap { max-width: 720px; margin: 0 auto; }
+.quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.quiz-meta .progress {
+  font-size: 0.875rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--lab-grey-mid);
+}
+.quiz-meta .score { font-size: 0.875rem; font-weight: 500; background: var(--lab-teal-light); color: var(--lab-teal); padding: 4px 12px; }
+.quiz-card { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; }
+.quiz-student { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.quiz-avatar {
+  width: 40px; height: 40px; background: var(--lab-teal); color: var(--lab-white);
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.quiz-student h3 { font-size: 1.25rem; font-weight: 700; }
+.quiz-action { font-size: 1.125rem; margin-bottom: 24px; }
+.quiz-divider { border-top: 1px solid var(--lab-grey-border); padding-top: 24px; }
+.quiz-question { font-weight: 500; margin-bottom: 16px; }
+.answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.answer-btn {
+  font-family: inherit; font-size: 0.875rem; font-weight: 500; text-align: left;
+  display: flex; align-items: center; gap: 8px; padding: 12px;
+  background: var(--lab-white); border: 1px solid var(--lab-grey-border);
+  color: var(--lab-grey-mid); cursor: pointer;
+}
+.answer-btn:hover { border-color: var(--lab-grey-mid); background: var(--lab-grey-light); }
+.answer-dot { width: 12px; height: 12px; flex-shrink: 0; }
+.feedback-box { padding: 16px; border-left: 4px solid; }
+.feedback-box.correct { background: var(--green-light); border-color: var(--green); color: var(--green); }
+.feedback-box.incorrect { background: var(--red-light); border-color: var(--red); color: var(--red); }
+.feedback-box .fb-title { font-weight: 700; font-size: 1.125rem; margin-bottom: 4px; }
+.feedback-box .fb-msg { color: var(--lab-black); }
+.next-btn, .restart-btn {
+  font-family: inherit; font-size: 1rem; font-weight: 700; margin-top: 16px;
+  background: var(--lab-teal); color: var(--lab-white); border: none;
+  padding: 12px 24px; cursor: pointer;
+}
+.complete-card { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 48px 24px; text-align: center; }
+.complete-card h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 8px; }
+.complete-card .final-score { color: var(--lab-grey-mid); margin-bottom: 24px; }
+.takeaway { text-align: left; max-width: 480px; margin: 0 auto 32px; background: var(--lab-grey-light); border: 1px solid var(--lab-grey-border); padding: 24px; }
+.takeaway h4 { font-weight: 700; margin-bottom: 8px; }
+.takeaway p { font-size: 0.875rem; }
+/* Footer */
+.ref-footer {
+  text-align: center; font-size: 0.875rem; color: var(--lab-grey-mid);
+  margin-top: 24px; border-top: 1px solid var(--lab-grey-border); padding-top: 24px;
+}
+footer.site-footer { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 24px 0; text-align: center; font-size: 0.875rem; }
+footer.site-footer a { color: var(--lab-footer-text); }
+@media (max-width: 768px) {
+  .hero h1 { font-size: 1.75rem; }
+  .explore-grid { flex-direction: column; }
+  .level-col, .detail-col { width: 100%; }
+  .answer-grid { grid-template-columns: 1fr; }
+  .content { padding: 24px 0 40px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1>AI &amp; Academic Integrity</h1>
+    <p class="tagline">A guide for students to understand the boundaries between human writing and AI generation.</p>
+    <p class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank" rel="noopener">Hamid Guedra</a>
+      (Language Centre, <a href="https://lab.fi/en" target="_blank" rel="noopener">LAB University of Applied Sciences</a>) &middot; Created with Claude Opus 5 and Fable 5.1.</p>
+  </div>
+</header>
+
+<nav class="tabs-bar">
+  <button class="tab-btn active" data-tab="explore">Explore the Spectrum</button>
+  <button class="tab-btn" data-tab="quiz">Scenario Challenge</button>
+</nav>
+
+<main class="content">
+  <div class="container">
+
+    <section id="panel-explore" class="tab-panel active">
+      <div class="explore-grid">
+        <div class="level-col">
+          <h3 class="col-label">Select a Level</h3>
+          <div id="level-buttons"></div>
+        </div>
+        <div class="detail-col">
+          <div class="detail-card" id="detail-card"></div>
+        </div>
+      </div>
+      <div class="ref-footer">
+        <p>Inspired by Jim O&rsquo;Mahony: &ldquo;My easy to follow guide for attribution&rdquo; and Ville Arvola&rsquo;s GenAI hy&ouml;dynt&auml;misen tasot (presented at ITK2025).</p>
+      </div>
+    </section>
+
+    <section id="panel-quiz" class="tab-panel">
+      <div class="quiz-wrap" id="quiz-wrap"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank" rel="noopener">Hamid Guedra</a>
+    (Language Centre, <a href="https://lab.fi/en" target="_blank" rel="noopener">LAB University of Applied Sciences</a>)<br>Created with Claude Opus 5 and Fable 5.1.
+  </div>
+</footer>
+
+<script>
+const spectrumLevels = [
+  {
+    id: 1, label: "100% Human Only", colorVar: "--green", lightVar: "--green-light",
+    definition: "Written by the author with no significant use of AI (except basic proofreading).",
+    context: "Typical of many professional, academic, and creative writing contexts.",
+    universityStatus: "Highly Recommended",
+    examplePrompt: "Proofread for spelling, punctuation, and grammar. List errors using bullet points. Respect authorial voice. Do not rewrite."
+  },
+  {
+    id: 2, label: "75% Human | 25% AI", colorVar: "--lime", lightVar: "--lime-light",
+    definition: "Written by the author with some AI support (e.g., feedback and basic proofreading).",
+    context: "Typical of some professional and academic writing contexts.",
+    universityStatus: "Acceptable (Cite usage)",
+    examplePrompt: "Proofread for spelling, punctuation, and grammar. Provide feedback on clarity, coherence, and transitions. Do not rewrite."
+  },
+  {
+    id: 3, label: "50% Human | 50% AI", colorVar: "--yellow", lightVar: "--yellow-light",
+    definition: "Written by the author in collaboration with AI (AI generated ideas, extensive feedback, rewriting large parts).",
+    context: "Typical of professional writing and advertising copy.",
+    universityStatus: "Avoid / Grey Area",
+    warning: "Generally, avoid writing like this at university.",
+    examplePrompt: "Rewrite this text to improve clarity, coherence, and engagement. Maintain the original meaning."
+  },
+  {
+    id: 4, label: "25% Human | 75% AI", colorVar: "--orange", lightVar: "--orange-light",
+    definition: "Largely written by AI. The author checked content and made some changes.",
+    context: "Typical of commercial writing and junk mail.",
+    universityStatus: "Academic Misconduct",
+    warning: "NOT acceptable for university coursework.",
+    examplePrompt: "Generate a complete paragraph about Topic X. Include examples and cite sources."
+  },
+  {
+    id: 5, label: "100% AI Only", colorVar: "--red", lightVar: "--red-light",
+    definition: "Written completely by AI and copied without changes.",
+    context: "Typical of junk mail writing.",
+    universityStatus: "Academic Misconduct",
+    warning: "NOT acceptable. Considered plagiarism/misconduct.",
+    examplePrompt: "Write an essay on Topic X. Ensure it includes an introduction, body paragraphs, and conclusion."
+  }
+];
+
+const quizScenarios = [
+  { id: 1, student: "Yuki",
+    action: "Yuki writes her essay draft completely by herself. She then pastes it into an AI tool and asks it to 'Find grammatical errors and list them.' She fixes the errors herself.",
+    validLevels: [1],
+    explanation: "This is 100% Human-led. The AI is only acting as a proofreader, not a writer. This is standard academic practice." },
+  { id: 2, student: "Ahmed",
+    action: "Ahmed asks an AI to 'Write a 500-word introduction about climate change.' He reads it, changes a few adjectives, and submits it.",
+    validLevels: [4, 5],
+    explanation: "This falls into the Red/Orange zone (mostly AI). Even if he changed a few words, the core intellectual work was done by AI. This is Academic Misconduct." },
+  { id: 3, student: "Maria",
+    action: "Maria writes her main arguments. She feels her sentences are clunky, so she asks AI to 'Rewrite these paragraphs to sound more academic.' She uses the AI output verbatim.",
+    validLevels: [3],
+    explanation: "This is the 50/50 Yellow zone. While the ideas were Maria's, the actual writing is AI's. In most universities, this is not acceptable because you are not demonstrating your own writing ability." },
+  { id: 4, student: "Li",
+    action: "Li writes his essay. He asks AI to critique his logic and point out weak arguments. He reads the feedback, thinks about it, and then rewrites the sections himself.",
+    validLevels: [2],
+    explanation: "This is the 75/25 Green/Lime zone. AI is used as a tutor or peer reviewer, but the final writing is done by the human. This is usually acceptable (often with acknowledgement)." },
+  { id: 5, student: "Sarah",
+    action: "Sarah is running late. She asks an AI to write her conclusion. She likes it, but manually rewrites about 30% of the sentences to make it sound more like her style.",
+    validLevels: [4],
+    explanation: "This is the 25% Human | 75% AI (Orange) zone. Even though she rewrote parts, the structure and initial generation were AI. This is generally considered academic misconduct." },
+  { id: 6, student: "Tom",
+    action: "Tom writes his entire essay himself. He then asks an AI, 'What are three key academic sources I might have missed regarding this topic?' He reads those papers and adds citations manually.",
+    validLevels: [1, 2],
+    explanation: "This is the Green/Lime zone. Tom is using AI as a research assistant, not a writer. As long as he reads the actual papers, this is excellent use of the tool." },
+  { id: 7, student: "Jessica",
+    action: "Jessica copies the essay prompt directly into ChatGPT. She copies the output and submits it immediately because the deadline is in 5 minutes.",
+    validLevels: [5],
+    explanation: "This is the 100% AI (Red) zone. This is a clear-cut case of plagiarism and academic misconduct." },
+  { id: 8, student: "David",
+    action: "David writes detailed bullet points for every paragraph. He feeds these bullets into an AI and asks it to 'Turn these into full, cohesive paragraphs.' He lightly edits the flow before submitting.",
+    validLevels: [3],
+    explanation: "This is the 50/50 (Yellow) zone. While the ideas are David's, the articulation is AI's. This usually violates university policies because you aren't doing the work of academic writing." },
+  { id: 9, student: "Aisha",
+    action: "Aisha turns off her internet and writes her essay in a notebook. She types it up afterwards and uses a standard dictionary to check spelling.",
+    validLevels: [1],
+    explanation: "This is 100% Human Only. No generative AI was used at any stage. This is the traditional method of academic writing." },
+  { id: 10, student: "Kevin",
+    action: "Kevin writes his essay but struggles with the title. He asks AI to 'Generate 10 catchy titles for an essay about Roman history.' He picks one and uses it.",
+    validLevels: [1, 2],
+    explanation: "This is the Green/Lime zone. Using AI for brainstorming small elements like titles (while writing the content yourself) is generally acceptable, though checking your specific course policy is always wise." }
+];
+
+// --- Tabs ---
+document.querySelectorAll('.tab-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// --- Explore tab ---
+var selectedLevelId = 1;
+var levelButtonsEl = document.getElementById('level-buttons');
+var detailCardEl = document.getElementById('detail-card');
+
+function statusStyle(level) {
+  if (level.id > 3) return 'background: var(--red-light); color: var(--red); border-color: var(--red);';
+  if (level.id === 3) return 'background: var(--yellow-light); color: var(--yellow); border-color: var(--yellow);';
+  return 'background: var(--green-light); color: var(--green); border-color: var(--green);';
+}
+
+function renderLevels() {
+  levelButtonsEl.innerHTML = spectrumLevels.map(function (level) {
+    var sel = level.id === selectedLevelId;
+    return '<button class="level-btn' + (sel ? ' selected' : '') + '" style="background: var(' + level.colorVar + ');" data-id="' + level.id + '">'
+      + level.label
+      + (sel ? '<span class="selected-tag">Selected</span>' : '')
+      + '</button>';
+  }).join('');
+  levelButtonsEl.querySelectorAll('.level-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectedLevelId = parseInt(btn.dataset.id, 10);
+      renderLevels();
+      renderDetail();
+    });
+  });
+}
+
+function renderDetail() {
+  var level = spectrumLevels.find(function (l) { return l.id === selectedLevelId; });
+  detailCardEl.innerHTML =
+    '<div class="detail-head">'
+    + '<h2>' + level.label + '</h2>'
+    + '<span class="status-badge" style="' + statusStyle(level) + '">' + level.universityStatus + '</span>'
+    + '</div>'
+    + '<div class="detail-section"><h4>Definition</h4><p class="definition-text">' + level.definition + '</p></div>'
+    + (level.warning ? '<div class="warning-box">' + level.warning + '</div>' : '')
+    + '<div class="detail-section"><h4>Typical Context</h4><p>' + level.context + '</p></div>'
+    + '<div class="prompt-box"><h4>Example AI Prompt</h4><p>"' + level.examplePrompt + '"</p></div>';
+}
+
+renderLevels();
+renderDetail();
+
+// --- Quiz tab ---
+var quizIndex = 0;
+var quizScore = 0;
+var quizFeedback = null;
+var quizComplete = false;
+var quizWrapEl = document.getElementById('quiz-wrap');
+
+function answerQuiz(levelId) {
+  var q = quizScenarios[quizIndex];
+  var isValid = q.validLevels.indexOf(levelId) !== -1;
+  if (isValid) {
+    quizScore += 1;
+    quizFeedback = { type: 'correct', title: 'That is Correct!', msg: 'Correct! ' + q.explanation };
+  } else {
+    quizFeedback = { type: 'incorrect', title: 'Not quite.', msg: 'Incorrect. ' + q.explanation };
+  }
+  renderQuiz();
+}
+
+function nextQuestion() {
+  quizFeedback = null;
+  if (quizIndex < quizScenarios.length - 1) { quizIndex += 1; } else { quizComplete = true; }
+  renderQuiz();
+}
+
+function restartQuiz() {
+  quizIndex = 0; quizScore = 0; quizFeedback = null; quizComplete = false;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  if (quizComplete) {
+    quizWrapEl.innerHTML =
+      '<div class="complete-card">'
+      + '<h2>Quiz Complete!</h2>'
+      + '<p class="final-score">You scored ' + quizScore + ' out of ' + quizScenarios.length + '</p>'
+      + '<div class="takeaway"><h4>Key Takeaway:</h4>'
+      + '<p>In an EAP context, sticking to the <strong>Green</strong> and <strong>Lime</strong> zones (100% Human or Human-Led with AI feedback) is usually safe. The <strong>Yellow</strong> zone is risky, and <strong>Orange/Red</strong> zones usually result in Academic Misconduct charges.</p>'
+      + '</div>'
+      + '<button class="restart-btn" onclick="restartQuiz()">Try Again</button>'
+      + '</div>';
+    return;
+  }
+  var q = quizScenarios[quizIndex];
+  var answersHtml;
+  if (!quizFeedback) {
+    answersHtml = spectrumLevels.map(function (level) {
+      return '<button class="answer-btn" onclick="answerQuiz(' + level.id + ')">'
+        + '<span class="answer-dot" style="background: var(' + level.colorVar + ');"></span>'
+        + level.label + '</button>';
+    }).join('');
+  } else {
+    answersHtml =
+      '<div class="feedback-box ' + quizFeedback.type + '" style="grid-column: 1 / -1;">'
+      + '<p class="fb-title">' + quizFeedback.title + '</p>'
+      + '<p class="fb-msg">' + quizFeedback.msg + '</p>'
+      + '<button class="next-btn" onclick="nextQuestion()">Next Scenario &rsaquo;</button>'
+      + '</div>';
+  }
+  quizWrapEl.innerHTML =
+    '<div class="quiz-meta">'
+    + '<span class="progress">Scenario ' + (quizIndex + 1) + ' of ' + quizScenarios.length + '</span>'
+    + '<span class="score">Score: ' + quizScore + '</span>'
+    + '</div>'
+    + '<div class="quiz-card">'
+    + '<div class="quiz-student"><div class="quiz-avatar">' + q.student[0] + '</div><h3>' + q.student + '\u2019s Strategy</h3></div>'
+    + '<p class="quiz-action">' + q.action + '</p>'
+    + '<div class="quiz-divider">'
+    + '<p class="quiz-question">Based on the spectrum, categorize this behavior:</p>'
+    + '<div class="answer-grid">' + answersHtml + '</div>'
+    + '</div></div>';
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
